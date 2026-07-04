@@ -8,7 +8,8 @@ import ScrollReveal from "@/components/ScrollReveal";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
-  CONTACT_EMAIL,
+  CONTACT_EMAIL_1,
+  CONTACT_EMAIL_2,
   CONTACT_PHONE,
   WHATSAPP_URL,
 } from "@/lib/contact";
@@ -20,18 +21,23 @@ const practiceIcons = [
     </svg>
   ),
   (
+    <svg key="inheritance" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+    </svg>
+  ),
+  (
     <svg key="labor" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 .414-.336.75-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.25m0 0h4.125c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9 9 9 0 0 0-9 9v1.875c0 .621.504 1.125 1.125 1.125H9.75m0 0v4.25" />
     </svg>
   ),
   (
-    <svg key="commercial" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+    <svg key="enforcement" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
     </svg>
   ),
   (
-    <svg key="criminal" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m0 0 .75 11.25 0 0-3.75-.827-7.5-1.5M3 4.97c1.01.143 2.01.317 3 .52" />
+    <svg key="compensation" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
     </svg>
   ),
   (
@@ -40,8 +46,23 @@ const practiceIcons = [
     </svg>
   ),
   (
-    <svg key="inheritance" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+    <svg key="commercial" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+    </svg>
+  ),
+  (
+    <svg key="contract" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+    </svg>
+  ),
+  (
+    <svg key="criminal" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m0 0 .75 11.25 0 0-3.75-.827-7.5-1.5M3 4.97c1.01.143 2.01.317 3 .52" />
+    </svg>
+  ),
+  (
+    <svg key="trademark" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
     </svg>
   ),
 ];
@@ -324,6 +345,99 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section id="medya" className="bg-brown-50 py-20 lg:py-28">
+          <div className="mx-auto max-w-6xl px-6 lg:px-8">
+            <ScrollReveal>
+              <div className="max-w-xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brown-600">
+                  {t.media.eyebrow}
+                </p>
+                <h2 className="mt-3 font-serif text-3xl font-semibold text-brown-950 sm:text-4xl">
+                  {t.media.title}
+                </h2>
+                <p className="mt-4 leading-relaxed text-muted">
+                  {t.media.description}
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <div className="mt-14">
+              <ScrollReveal delay={1}>
+                <h3 className="font-serif text-2xl font-semibold text-brown-950 mb-6">
+                  {t.media.tvInterviews.title}
+                </h3>
+              </ScrollReveal>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {t.media.tvInterviews.items.map((item, index) => (
+                  <ScrollReveal key={item.title} delay={(index + 1) as 1 | 2 | 3}>
+                    <a
+                      href={item.link}
+                      className="group block overflow-hidden border border-brown-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brown-500 hover:shadow-lg"
+                    >
+                      <div className="aspect-video bg-brown-100 relative">
+                        <Image
+                          src={item.thumbnail}
+                          alt={item.title}
+                          fill
+                          className="object-cover"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.style.display = 'none';
+                            const fallback = target.parentElement?.querySelector('svg');
+                            if (fallback) fallback.style.display = 'block';
+                          }}
+                        />
+                        <svg className="absolute inset-0 m-auto h-12 w-12 text-brown-400 group-hover:text-brown-600 transition-colors hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                        </svg>
+                      </div>
+                      <div className="p-6">
+                        <h4 className="font-serif text-lg font-semibold text-brown-950 group-hover:text-brown-700 transition-colors">
+                          {item.title}
+                        </h4>
+                        <p className="mt-2 text-sm leading-relaxed text-muted">
+                          {item.description}
+                        </p>
+                      </div>
+                    </a>
+                  </ScrollReveal>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-16">
+              <ScrollReveal delay={1}>
+                <h3 className="font-serif text-2xl font-semibold text-brown-950 mb-6">
+                  {t.media.articles.title}
+                </h3>
+              </ScrollReveal>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                {t.media.articles.items.map((item, index) => (
+                  <ScrollReveal key={item.title} delay={(index + 1) as 1 | 2 | 3 | 4}>
+                    <a
+                      href={item.link}
+                      className="group block border border-brown-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brown-500 hover:shadow-lg"
+                    >
+                      <h4 className="font-serif text-lg font-semibold text-brown-950 group-hover:text-brown-700 transition-colors">
+                        {item.title}
+                      </h4>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {item.description}
+                      </p>
+                      <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brown-600 group-hover:text-brown-800 transition-colors">
+                        {t.services.learnMore}
+                        <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                      </span>
+                    </a>
+                  </ScrollReveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="iletisim" className="bg-brown-950 py-20 lg:py-28">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-2">
@@ -344,8 +458,11 @@ export default function HomePage() {
                       <svg className="mt-0.5 h-5 w-5 shrink-0 text-brown-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
                       </svg>
-                      <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-white">
-                        {CONTACT_EMAIL}
+                      <a href={`mailto:${CONTACT_EMAIL_1}`} className="transition-colors hover:text-white">
+                        {CONTACT_EMAIL_1}
+                      </a>
+                      <a href={`mailto:${CONTACT_EMAIL_2}`} className="transition-colors hover:text-white">
+                        {CONTACT_EMAIL_2}
                       </a>
                     </li>
                     <li className="flex items-start gap-3">

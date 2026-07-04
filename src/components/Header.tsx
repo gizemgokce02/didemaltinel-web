@@ -8,6 +8,7 @@ const navAnchors = [
   { href: "#hizmetler", id: "hizmetler", key: "services" as const },
   { href: "#hakkimizda", id: "hakkimizda", key: "about" as const },
   { href: "#neden-biz", id: "neden-biz", key: "whyUs" as const },
+  { href: "#medya", id: "medya", key: "media" as const },
   { href: "#iletisim", id: "iletisim", key: "contact" as const },
 ];
 

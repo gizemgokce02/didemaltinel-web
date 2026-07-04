@@ -1,7 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_URL } from "@/lib/contact";
+import { CONTACT_EMAIL_1, CONTACT_EMAIL_2, CONTACT_PHONE, WHATSAPP_URL } from "@/lib/contact";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -72,10 +72,17 @@ export default function Footer() {
             <ul className="mt-4 space-y-2 text-sm text-brown-200/80">
               <li>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={`mailto:${CONTACT_EMAIL_1}`}
                   className="transition-colors hover:text-white"
                 >
-                  {CONTACT_EMAIL}
+                  {CONTACT_EMAIL_1}
+                </a>
+                <span> | </span>
+                <a
+                  href={`mailto:${CONTACT_EMAIL_2}`}
+                  className="transition-colors hover:text-white"
+                >
+                  {CONTACT_EMAIL_2}
                 </a>
               </li>
               <li>
